@@ -137,3 +137,7 @@ the second.
 - `firstgrad/text.py`: letters as numbers, counting baseline, name-writer
 - `firstgrad/optim.py`: plain, momentum and Adam nudging
 - `firstgrad/gradcheck.py`: the slow check that proves the fast one
+
+---
+
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
