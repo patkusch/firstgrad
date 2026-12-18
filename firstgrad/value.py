@@ -93,7 +93,11 @@ class Value:
         return out
 
     def sigmoid(self):
-        s = 1 / (1 + math.exp(-self.data))
+        # Two forms of the same sum: exp() of a large number overflows, so use the one that stays small.
+        if self.data >= 0:
+            s = 1 / (1 + math.exp(-self.data))
+        else:
+            s = math.exp(self.data) / (1 + math.exp(self.data))
         out = Value(s, (self,), "sigmoid")
 
         def _backward():

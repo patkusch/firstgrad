@@ -1,5 +1,8 @@
 # Changelog
 
+## December 2026
+- Training crashed if a score went below about -709, because the 0-to-1 squash (sigmoid) overflowed. It now gives 0, as it should.
+
 ## November 2026
 - Training can now pull every number a little towards zero after each nudge (weight decay), and can stop when the loss on held-out examples stops falling, going back to its best moment. Both are there to stop the network memorising. The name-writer has not been rerun with them yet.
 - Housekeeping: a security policy, a citation file, a contributing guide, weekly Dependabot, and a tidier CI run.
