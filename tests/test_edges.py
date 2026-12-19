@@ -23,3 +23,17 @@ class Edges(unittest.TestCase):
             total = total + x
         total.backward()
         self.assertEqual(x.grad, 20_000)
+
+    def test_cross_entropy_copes_when_the_right_answer_had_no_chance(self):
+        scores = [Value(0.0), Value(2000.0)]
+        loss = cross_entropy([scores], [0])
+        loss.backward()
+        self.assertAlmostEqual(loss.data, 2000.0)
+        self.assertAlmostEqual(scores[0].grad, -1.0)
+        self.assertAlmostEqual(scores[1].grad, 1.0)
+
+    def test_cross_entropy_is_unchanged_for_ordinary_scores(self):
+        import math
+        loss = cross_entropy([[Value(1.0), Value(2.0), Value(0.5)]], [1])
+        total = sum(math.exp(s) for s in (1.0, 2.0, 0.5))
+        self.assertAlmostEqual(loss.data, -math.log(math.exp(2.0) / total))

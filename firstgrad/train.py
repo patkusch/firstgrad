@@ -35,7 +35,9 @@ def cross_entropy(score_lists, labels):
     """Penalty for giving the right answer a low chance. labels are 0..N-1."""
     total = Value(0.0)
     for scores, y in zip(score_lists, labels):
-        total = total - softmax(scores)[y].log()
+        # -log(softmax(scores)[y]), written so that a chance too small to hold is never logged
+        top = max(s.data for s in scores)
+        total = total - (scores[y] - top) + sum((s - top).exp() for s in scores).log()
     return total * (1 / len(labels))
 
 
