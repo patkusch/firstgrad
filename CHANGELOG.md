@@ -1,6 +1,7 @@
 # Changelog
 
 ## December 2026
+- If there were more answers than targets, the loss left the extra ones out without saying so. It now refuses lists of different lengths.
 - A network given too many or too few numbers quietly ignored the difference and answered anyway. It now says how many it takes.
 - Training crashed when the network gave the right answer a chance too small for the computer to hold. It now gets the large penalty it deserves.
 - Training on more than about a thousand examples at once crashed with Python's recursion error. There is no such limit now.

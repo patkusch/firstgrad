@@ -43,3 +43,9 @@ class Edges(unittest.TestCase):
         for x in ([1.0], [1.0, 2.0, 3.0]):
             with self.assertRaisesRegex(ValueError, "takes 2 numbers"):
                 model(x)
+
+    def test_a_loss_refuses_lists_of_different_lengths(self):
+        two = [Value(0.5), Value(0.1)]
+        for loss, outputs in ((squared_error, two), (log_loss, two), (cross_entropy, [two, two])):
+            with self.assertRaisesRegex(ValueError, "answers: 2, targets: 1"):
+                loss(outputs, [0])

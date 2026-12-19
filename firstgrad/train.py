@@ -4,8 +4,14 @@ import random
 from .value import Value
 
 
+def _same_length(answers, targets):
+    if len(answers) != len(targets):
+        raise ValueError(f"there must be one target per answer (answers: {len(answers)}, targets: {len(targets)})")
+
+
 def squared_error(outputs, targets):
     """Average squared gap between answers and the right answers."""
+    _same_length(outputs, targets)
     total = Value(0.0)
     for o, t in zip(outputs, targets):
         total = total + (o - t) ** 2
@@ -14,6 +20,7 @@ def squared_error(outputs, targets):
 
 def log_loss(logits, labels):
     """Penalty for confident wrong answers. labels are 0 or 1."""
+    _same_length(logits, labels)
     total = Value(0.0)
     for z, y in zip(logits, labels):
         p = z.sigmoid()
@@ -33,6 +40,7 @@ def softmax(scores):
 
 def cross_entropy(score_lists, labels):
     """Penalty for giving the right answer a low chance. labels are 0..N-1."""
+    _same_length(score_lists, labels)
     total = Value(0.0)
     for scores, y in zip(score_lists, labels):
         # -log(softmax(scores)[y]), written so that a chance too small to hold is never logged
