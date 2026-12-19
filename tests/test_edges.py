@@ -37,3 +37,9 @@ class Edges(unittest.TestCase):
         loss = cross_entropy([[Value(1.0), Value(2.0), Value(0.5)]], [1])
         total = sum(math.exp(s) for s in (1.0, 2.0, 0.5))
         self.assertAlmostEqual(loss.data, -math.log(math.exp(2.0) / total))
+
+    def test_a_network_refuses_an_input_of_the_wrong_length(self):
+        model = MLP([2, 4, 1])
+        for x in ([1.0], [1.0, 2.0, 3.0]):
+            with self.assertRaisesRegex(ValueError, "takes 2 numbers"):
+                model(x)

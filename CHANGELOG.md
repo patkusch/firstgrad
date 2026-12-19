@@ -1,6 +1,7 @@
 # Changelog
 
 ## December 2026
+- A network given too many or too few numbers quietly ignored the difference and answered anyway. It now says how many it takes.
 - Training crashed when the network gave the right answer a chance too small for the computer to hold. It now gets the large penalty it deserves.
 - Training on more than about a thousand examples at once crashed with Python's recursion error. There is no such limit now.
 - Training crashed if a score went below about -709, because the 0-to-1 squash (sigmoid) overflowed. It now gives 0, as it should.

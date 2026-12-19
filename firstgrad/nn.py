@@ -44,6 +44,9 @@ class MLP:
             )
 
     def __call__(self, x):
+        n_in = len(self.layers[0].neurons[0].w)
+        if len(x) != n_in:
+            raise ValueError(f"this network takes {n_in} numbers, but was given {len(x)}")
         for layer in self.layers:
             x = layer(x)
         return x[0] if len(x) == 1 else x
