@@ -102,10 +102,13 @@ def fit_until_it_stops_helping(model, xs, ys, held_xs, held_ys, loss_fn, *, pati
     Returns (training history, held-out history, the epoch the network was put back to).
     """
     history, held_history = [], []
-    best, best_epoch, best_params, since = float("inf"), 0, None, 0
+    best, best_epoch, since = float("inf"), 0, 0
+    best_params = [p.data for p in model.parameters()]
     epochs = fit_kwargs.pop("epochs", 200)
+    seed = fit_kwargs.pop("seed", 0)
     for start in range(0, epochs, check_every):
-        history += fit(model, xs, ys, loss_fn, epochs=min(check_every, epochs - start), seed=start, **fit_kwargs)
+        history += fit(model, xs, ys, loss_fn, epochs=min(check_every, epochs - start),
+                       seed=seed + start, **fit_kwargs)
         held = loss_fn([model(x) for x in held_xs], held_ys).data
         held_history.append(held)
         if held < best:

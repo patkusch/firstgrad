@@ -49,3 +49,18 @@ class Edges(unittest.TestCase):
         for loss, outputs in ((squared_error, two), (log_loss, two), (cross_entropy, [two, two])):
             with self.assertRaisesRegex(ValueError, "answers: 2, targets: 1"):
                 loss(outputs, [0])
+
+    def test_early_stopping_takes_a_seed(self):
+        model = MLP([1, 2, 1])
+        history, _, _ = fit_until_it_stops_helping(model, [[0.1], [0.2]], [0, 0], [[0.3]], [0], squared_error,
+                                                   epochs=4, check_every=2, batch_size=1, seed=7)
+        self.assertEqual(len(history), 4)
+
+    def test_early_stopping_keeps_the_starting_network_if_nothing_is_better(self):
+        for epochs, held_target in ((0, 0.0), (10, float("nan"))):
+            model = MLP([1, 2, 1])
+            before = [p.data for p in model.parameters()]
+            _, _, best = fit_until_it_stops_helping(model, [[0.1]], [0], [[0.3]], [held_target], squared_error,
+                                                    epochs=epochs)
+            self.assertEqual(best, 0)
+            self.assertEqual([p.data for p in model.parameters()], before)
