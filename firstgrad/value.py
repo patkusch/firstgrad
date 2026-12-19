@@ -109,14 +109,17 @@ class Value:
     def backward(self):
         order, seen = [], set()
 
-        def visit(v):
-            if id(v) not in seen:
-                seen.add(id(v))
-                for p in v._parents:
-                    visit(p)
+        # A list of things still to do, not a function that calls itself: a loss over
+        # a thousand examples is a longer chain than Python lets functions nest.
+        todo = [(self, False)]
+        while todo:
+            v, inputs_done = todo.pop()
+            if inputs_done:
                 order.append(v)
-
-        visit(self)
+            elif id(v) not in seen:
+                seen.add(id(v))
+                todo.append((v, True))
+                todo.extend((p, False) for p in reversed(v._parents))
         for v in order:
             v.grad = 0.0
         self.grad = 1.0

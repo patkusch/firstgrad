@@ -1,6 +1,7 @@
 # Changelog
 
 ## December 2026
+- Training on more than about a thousand examples at once crashed with Python's recursion error. There is no such limit now.
 - Training crashed if a score went below about -709, because the 0-to-1 squash (sigmoid) overflowed. It now gives 0, as it should.
 
 ## November 2026
